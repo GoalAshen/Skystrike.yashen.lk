@@ -10,6 +10,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Fetch the branch ref instead of the event's SHA, which may no longer
+          # be advertised by the remote (for example after a force-push).
+          ref: main
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
